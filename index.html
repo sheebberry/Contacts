@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacts Database</title>
+  <style>
+    
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      padding-top: 60px;
+      margin: 0;
+    }
+
+    .container {
+      background-color: white;
+      border: 2px solid #cccccc;
+      border-radius: 10px;
+      padding: 30px;
+      width: 350px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333333;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    .slot-row {
+      display: flex;
+      align-items: center;
+      background-color: #f9f9f9;
+      border: 1px solid #dddddd;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+
+    .slot-number {
+      background-color: #4a90d9;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+      margin-right: 14px;
+    }
+
+    .slot-name {
+      font-size: 16px;
+      color: #333333;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      margin-top: 22px;
+      padding: 12px;
+      background-color: #4a90d9;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #357ab8;
+    }
+
+    .result {
+      margin-top: 16px;
+      padding: 12px;
+      background-color: #e8f4fd;
+      border: 1px solid #b3d9f2;
+      border-radius: 6px;
+      text-align: center;
+      color: #333333;
+      font-size: 16px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Contacts Database</h1>
+
+    <div class="slot-row">
+      <div class="slot-number">0</div>
+      <div class="slot-name">Arnold</div>
+    </div>
+    <div class="slot-row">
+      <div class="slot-number">1</div>
+      <div class="slot-name">Sly</div>
+    </div>
+    <div class="slot-row">
+      <div class="slot-number">2</div>
+      <div class="slot-name">Dwayne</div>
+    </div>
+    <div class="slot-row">
+      <div class="slot-number">3</div>
+      <div class="slot-name">Vin</div>
+    </div>
+    <div class="slot-row">
+      <div class="slot-number">4</div>
+      <div class="slot-name">JCVD</div>
+    </div>
+    <div class="slot-row">
+      <div class="slot-number">5</div>
+      <div class="slot-name">Steven</div>
+    </div>
+
+    
+    <button onclick="startSearch()">Search for a Contact</button>
+
+    
+    <div class="result" id="resultBox"></div>
+  </div>
+
+  <script>
+    var contacts = ["Arnold", "Sly", "Dwayne", "Vin", "JCVD", "Steven"];
+    function startSearch() {
+
+      var keepSearching = true;
+
+      while (keepSearching == true) {
+        var userInput = prompt("Enter a Slot Number (0 to 5) to look up a name:");
+        
+        if (userInput == null) {
+          keepSearching = false;
+          break;
+        }
+
+        var slotNum = parseInt(userInput);
+
+        var validSlot = !isNaN(slotNum) && slotNum >= 0 && slotNum <= contacts.length - 1;
+
+            if (!validSlot) {
+
+          
+          var tryAgain = confirm(
+            "Sorry! \"" + userInput + "\" is not a valid slot number.\n\n" +
+            "Please pick a number between 0 and 5.\n\n" +
+            "Would you like to try again?"
+          );
+
+          if (tryAgain == false) {
+            keepSearching = false;
+          }
+
+        } else {
+
+
+          var name = contacts[slotNum];
+
+          var resultBox = document.getElementById("resultBox");
+          resultBox.innerHTML = "You selected <strong>" + name + "</strong>.";
+          resultBox.style.display = "block";
+
+          var searchAgain = confirm(
+            "You selected " + name + "!\n\n" +
+            "Would you like to look up another contact?"
+          );
+
+          if (searchAgain == false) {
+            keepSearching = false;
+          }
+        }
+
+      } 
+
+    }
+  </script>
+</body>
+</html>
